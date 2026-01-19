@@ -42,20 +42,21 @@
 }
 
 .back-btn {
-    padding: 10px 24px;
-    background: #1877f2;
-    color: white;
+    padding: 8px 16px;
+    background: #e4e6e9;
+    color: #050505;
     border: none;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s ease;
-    margin-top: 16px;
+    transition: all 0.2s ease;
+    margin-left: auto;
 }
 
 .back-btn:hover {
-    background: #0d63d9;
+    background: #d8dadf;
+    transform: translateX(-2px);
 }
 
 /* View Card Styles */

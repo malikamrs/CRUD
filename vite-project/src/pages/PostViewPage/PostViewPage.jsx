@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './PostViewPage.css';
 
@@ -14,11 +14,7 @@ function PostViewPage() {
     const [editContent, setEditContent] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    useEffect(() => {
-        fetchPost();
-    }, [id]);
-
-    const fetchPost = async () => {
+    const fetchPost = useCallback(async () => {
         try {
             setLoading(true);
             const response = await fetch(`${API_URL}/${id}`);
@@ -33,7 +29,11 @@ function PostViewPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [id]);
+
+    useEffect(() => {
+        fetchPost();
+    }, [fetchPost]);
 
     const handleDelete = async () => {
         try {
@@ -42,7 +42,7 @@ function PostViewPage() {
                 method: 'DELETE',
             });
 
-            if (!response.ok && response.status !== 204) {
+            if (!response.ok) {
                 throw new Error('Ошибка при удалении поста');
             }
 
@@ -220,6 +220,10 @@ function PostViewPage() {
                             <span className="post-view-card__time">• {formatDate(post.created)}</span>
                         </div>
                     </div>
+
+                    <button className="back-btn" onClick={() => navigate('/')}>
+                        Назад
+                    </button>
                 </div>
 
                 <div className="post-view-card__content">

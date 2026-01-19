@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import PostCard from '../../components/PostCard/PostCard';
 import './PostsListPage.css';
@@ -10,13 +10,10 @@ function PostsListPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        fetchPosts();
-    }, []);
-
-    const fetchPosts = async () => {
+    const fetchPosts = useCallback(async () => {
         try {
             setLoading(true);
+            setError(null);
             const response = await fetch(API_URL);
             if (!response.ok) {
                 throw new Error('Ошибка загрузки постов');
@@ -28,7 +25,13 @@ function PostsListPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
+
+    useEffect(() => {
+        fetchPosts();
+    }, [fetchPosts]);
+
+    
 
     if (loading) {
         return (
